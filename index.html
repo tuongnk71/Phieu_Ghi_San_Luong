@@ -76,6 +76,16 @@
   .leave-entry-badge.paid { background: rgba(76,154,76,0.18); color: #6FBF6F; }
   .leave-entry-badge.unpaid { background: rgba(217,119,87,0.18); color: #D97757; }
 
+  .hist-line-cell { min-width: 220px; }
+  .hist-line-block { margin-bottom: 8px; }
+  .hist-line-block:last-child { margin-bottom: 0; }
+  .hist-line-name {
+    display: block; font-size: 12px; font-weight: 700; color: #C98A2C;
+    text-transform: uppercase; letter-spacing: 0.3px; margin-bottom: 2px;
+  }
+  .hist-line-item { font-size: 13px; color: #C9C2B2; padding-left: 10px; line-height: 1.6; }
+  .hist-line-item .num { color: #E0A94F; font-weight: 600; }
+
   .leave-schedule-card { padding: 16px; }
   .leave-schedule-form { display: flex; gap: 10px; flex-wrap: wrap; align-items: flex-end; margin-bottom: 4px; }
   .leave-schedule-form .field { min-width: 130px; flex: 1; }
@@ -2033,6 +2043,28 @@
     }
   }
 
+  // ---- định dạng cột "Dây chuyền (loại hàng)" trong bảng lịch sử: mỗi dây xuống dòng riêng, dễ nhìn ----
+  function buildHistoryLineDetail(e) {
+    if (isLeaveEntry(e)) {
+      var badgeClass = e.type === "leave_paid" ? "paid" : "unpaid";
+      var badgeLabel = e.type === "leave_paid" ? t("leaveEntryLabelPaid") : t("leaveEntryLabelUnpaid");
+      return "<span class='leave-entry-badge " + badgeClass + "'>" + badgeLabel + "</span>";
+    }
+    if (!e.lines || !e.lines.length) return "—";
+    var sortedLines = e.lines.slice().sort(function (a, b) { return lineLabel(a).localeCompare(lineLabel(b)); });
+    return sortedLines.map(function (l) {
+      var items = entryItemsForLine(e, l).slice().sort(function (a, b) {
+        return categoryLabel(a.category).localeCompare(categoryLabel(b.category));
+      });
+      var itemsHtml = items.map(function (it) {
+        var tons = parseFloat(it.qty) || 0;
+        var ppl = it.people || 3;
+        return "<div class='hist-line-item'>" + escapeHtml(categoryLabel(it.category)) + ": <span class='num'>" + fmt(tons) + "t</span> (" + ppl + " " + t("peopleUnit") + ", " + fmt(tons / ppl) + " " + t("unitTonPerPerson") + ")</div>";
+      }).join("");
+      return "<div class='hist-line-block'><span class='hist-line-name'>" + escapeHtml(lineLabel(l)) + "</span>" + itemsHtml + "</div>";
+    }).join("");
+  }
+
   function lineSummaryText(e) {
     if (isLeaveEntry(e)) {
       var label = e.type === "leave_paid" ? t("leaveEntryLabelPaid") : t("leaveEntryLabelUnpaid");
@@ -2154,7 +2186,7 @@
       } else {
         tr.innerHTML =
           "<td>" + dmy(e.date) + "</td>" +
-          "<td style='font-size:14px;color:#9C9585;'>" + lineSummaryText(e) + "</td>" +
+          "<td class='hist-line-cell'>" + buildHistoryLineDetail(e) + "</td>" +
           "<td class='num'>" + fmt(e.qty) + "</td>" +
           "<td class='num row-amount'>" + fmt(entryRevenue(e)) + "</td>" +
           "<td style='font-size:14px;color:#9C9585;max-width:160px;white-space:normal;'>" + (e.note ? escapeHtml(e.note) : "—") + "</td>";
