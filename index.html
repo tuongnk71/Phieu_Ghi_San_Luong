@@ -87,7 +87,10 @@
   .hist-line-item .num { color: #E0A94F; font-weight: 600; }
 
   .leave-schedule-card { padding: 16px; }
-  .leave-schedule-form { display: flex; gap: 10px; flex-wrap: wrap; align-items: flex-end; margin-bottom: 4px; }
+  .leave-schedule-subtitle { font-size: 13px; color: #9C9585; margin: -8px 0 12px; }
+  .leave-schedule-current { font-size: 14px; color: #EDE6D6; margin: -6px 0 12px; }
+  .leave-schedule-current .num { color: #6FBF6F; font-weight: 700; }
+  .leave-schedule-form { display: flex; gap: 10px; flex-wrap: wrap; align-items: flex-end; margin-bottom: 4px; margin-top: 14px; }
   .leave-schedule-form .field { min-width: 130px; flex: 1; }
   .leave-range-field { min-width: 220px; flex: 1.6; }
   .cal-cell.in-range { background: rgba(201,138,44,0.28); border-radius: 0; }
@@ -227,11 +230,12 @@
   }
   .bar { width: 100%; background: #C98A2C; border-radius: 4px 4px 0 0; min-height: 2px; }
   .bar-label { font-size: 11px; color: #9C9585; margin-top: 6px; white-space: nowrap; }
-  .bar-value { font-size: 11px; color: #6E6A5E; margin-bottom: 3px; }
+  .bar-value { font-size: 11px; color: #FFFFFF; margin-bottom: 3px; }
 
   table { width: 100%; border-collapse: collapse; font-size: 15px; }
   th { padding: 10px 10px; font-weight: 500; font-size: 13px; text-transform: uppercase; letter-spacing: 0.4px; color: #9C9585; text-align: left; border-bottom: 1px solid #3A362F; white-space: nowrap; }
   td { padding: 10px 10px; color: #EDE6D6; border-bottom: 1px solid #454036; }
+  #historyWrap tbody tr:nth-child(even) { background: #2B2823; }
   .table-wrap { overflow-x: auto; }
   .empty-box { border: 1px dashed #3A362F; border-radius: 14px; padding: 28px; text-align: center; color: #6E6A5E; font-size: 16px; }
   .row-edit-bar {
@@ -262,6 +266,64 @@
     max-width: 88vw; text-align: center;
   }
   .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  .help-btn {
+    background: #252320; border: 1px solid #3A362F; color: #E0A94F; border-radius: 50%;
+    width: 34px; height: 34px; cursor: pointer; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .help-btn:hover { background: #2E2B26; }
+
+  .tutorial-backdrop {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 1100;
+    animation: tutFadeIn 0.25s ease;
+  }
+  @keyframes tutFadeIn { from { opacity: 0; } to { opacity: 1; } }
+  .tutorial-card {
+    position: fixed; left: 50%; transform: translateX(-50%);
+    z-index: 1102; background: #252320; border: 1px solid #C98A2C; border-radius: 14px;
+    padding: 18px; width: 320px; max-width: 88vw; box-shadow: 0 12px 32px rgba(0,0,0,0.5);
+    transition: top 0.35s cubic-bezier(0.22,0.68,0.36,1), bottom 0.35s cubic-bezier(0.22,0.68,0.36,1);
+    animation: tutCardIn 0.3s cubic-bezier(0.22,0.68,0.36,1);
+  }
+  .tutorial-card.pos-bottom { bottom: 24px; top: auto; }
+  .tutorial-card.pos-top { top: 16px; bottom: auto; }
+  @keyframes tutCardIn { from { opacity: 0; } to { opacity: 1; } }
+
+  .tutorial-arrow { position: absolute; width: 0; height: 0; display: none; }
+  .tutorial-arrow.arrow-down {
+    display: block; bottom: -10px;
+    border-left: 10px solid transparent; border-right: 10px solid transparent; border-top: 10px solid #C98A2C;
+  }
+  .tutorial-arrow.arrow-down::after {
+    content: ""; position: absolute; bottom: 2px; left: -8px; width: 0; height: 0;
+    border-left: 8px solid transparent; border-right: 8px solid transparent; border-top: 8px solid #252320;
+  }
+  .tutorial-arrow.arrow-up {
+    display: block; top: -10px;
+    border-left: 10px solid transparent; border-right: 10px solid transparent; border-bottom: 10px solid #C98A2C;
+  }
+  .tutorial-arrow.arrow-up::after {
+    content: ""; position: absolute; top: 2px; left: -8px; width: 0; height: 0;
+    border-left: 8px solid transparent; border-right: 8px solid transparent; border-bottom: 8px solid #252320;
+  }
+  .tutorial-step-indicator { font-size: 12px; color: #9C9585; letter-spacing: 0.4px; margin-bottom: 6px; text-transform: uppercase; }
+  .tutorial-title { font-size: 17px; font-weight: 700; color: #E0A94F; margin-bottom: 8px; font-family: 'Zilla Slab', serif; }
+  .tutorial-desc { font-size: 14px; color: #EDE6D6; line-height: 1.6; margin-bottom: 16px; }
+  .tutorial-actions { display: flex; align-items: center; gap: 8px; }
+  .tutorial-actions-spacer { flex: 1; }
+  .tutorial-actions .btn-ghost, .tutorial-actions .btn-primary { padding: 8px 14px; font-size: 13px; white-space: nowrap; }
+
+  .tutorial-highlight {
+    position: relative !important; z-index: 1101 !important;
+    box-shadow: 0 0 0 4px #C98A2C, 0 0 24px 6px rgba(201,138,44,0.7) !important;
+    border-radius: 10px !important;
+    animation: tutPulse 1.4s ease-in-out infinite;
+  }
+  @keyframes tutPulse {
+    0%, 100% { box-shadow: 0 0 0 4px #C98A2C, 0 0 18px 4px rgba(201,138,44,0.55); }
+    50% { box-shadow: 0 0 0 6px #E0A94F, 0 0 30px 10px rgba(201,138,44,0.85); }
+  }
 
   .pdf-preview-overlay {
     position: fixed; inset: 0; z-index: 1000; background: #FFFFFF; color: #111;
@@ -455,6 +517,12 @@
       <button type="button" id="langVi" class="lang-btn">VI</button>
       <button type="button" id="langFr" class="lang-btn">FR</button>
     </div>
+    <button type="button" id="btnInstallApp" class="help-btn" title="Thêm vào Màn hình chính" style="display:none;">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13"/><path d="M7 11l5 5 5-5"/><path d="M4 19h16"/></svg>
+    </button>
+    <button type="button" id="btnHelpTutorial" class="help-btn" title="Hướng dẫn sử dụng">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+    </button>
   </div>
 </header>
 
@@ -496,7 +564,7 @@
       <div class="missing-days-buttons" id="missingDaysButtons"></div>
     </div>
 
-    <div class="date-nav">
+    <div class="date-nav" id="dateNavRow">
       <button class="btn-ghost" id="btnPrevDay">‹ <span class="nav-full" id="navPrevFull">Hôm trước</span><span class="nav-short" id="navPrevShort">Trước</span></button>
       <button class="btn-ghost" id="btnToday"><span class="nav-full" id="navTodayFull">Hôm nay</span><span class="nav-short" id="navTodayShort">H.nay</span></button>
       <button class="btn-ghost" id="btnNextDay"><span class="nav-full" id="navNextFull">Hôm sau</span><span class="nav-short" id="navNextShort">Sau</span> ›</button>
@@ -593,8 +661,10 @@
   <!-- Leave schedule -->
   <section class="section">
     <div class="section-title" id="leaveScheduleTitleText">Lịch nghỉ phép sắp tới</div>
+    <p class="leave-schedule-current" id="leaveScheduleCurrentText" style="display:none;"></p>
     <div class="card leave-schedule-card">
-      <div class="leave-schedule-form">
+      <button type="button" class="btn-primary" id="btnToggleLeaveForm">+ <span id="btnToggleLeaveFormText">Thêm lịch nghỉ phép</span></button>
+      <div class="leave-schedule-form" id="leaveScheduleFormFields" style="display:none;">
         <div class="field leave-range-field">
           <span class="field-label" id="leaveRangeLabel">Chọn ngày phép</span>
           <div class="date-picker-wrap">
@@ -624,6 +694,7 @@
           <input type="text" id="leaveScheduleNote" class="input" placeholder="Không bắt buộc" />
         </div>
         <button type="button" class="btn-primary" id="btnAddLeaveSchedule">+ <span id="btnAddLeaveScheduleText">Thêm lịch nghỉ</span></button>
+        <button type="button" class="btn-ghost" id="btnCancelLeaveForm"><span id="btnCancelLeaveFormText">Hủy</span></button>
       </div>
       <p class="error-text" id="leaveScheduleError" style="display:none;"></p>
       <div id="leaveScheduleList"></div>
@@ -655,6 +726,20 @@
 </main>
 
 <div id="toast" class="toast"></div>
+
+<div id="tutorialBackdrop" class="tutorial-backdrop" style="display:none;"></div>
+<div id="tutorialCard" class="tutorial-card" style="display:none;">
+  <div id="tutorialArrow" class="tutorial-arrow"></div>
+  <div class="tutorial-step-indicator" id="tutorialStepIndicator"></div>
+  <div class="tutorial-title" id="tutorialTitle"></div>
+  <div class="tutorial-desc" id="tutorialDesc"></div>
+  <div class="tutorial-actions">
+    <button type="button" class="btn-ghost" id="tutorialSkipBtn">Bỏ qua</button>
+    <span class="tutorial-actions-spacer"></span>
+    <button type="button" class="btn-ghost" id="tutorialPrevBtn">‹ Trước</button>
+    <button type="button" class="btn-primary" id="tutorialNextBtn">Tiếp theo ›</button>
+  </div>
+</div>
 
 <div id="pdfPreviewOverlay" class="pdf-preview-overlay" style="display:none;">
   <div class="pdf-preview-header">
@@ -736,6 +821,9 @@
       leaveEntryLabelPaid: "Nghỉ phép có lương",
       leaveEntryLabelUnpaid: "Nghỉ phép không lương",
       leaveScheduleTitle: "Lịch nghỉ phép sắp tới",
+      leaveCurrentRateLabel: "Nghỉ phép có lương:",
+      btnToggleLeaveForm: "Thêm lịch nghỉ phép",
+      btnCancelLeaveForm: "Hủy",
       leaveRangeLabel: "Chọn ngày phép",
       leaveRangePlaceholder: "Chạm để chọn ngày",
       leaveRangeHint: "Chạm ngày bắt đầu, rồi chạm ngày kết thúc",
@@ -805,6 +893,43 @@
       errNeedQty: "Vui lòng nhập số tấn cho ít nhất một dây.",
       calLegend: "Ngày đã có dữ liệu",
       calLeaveLegend: "Ngày nghỉ phép đã lên kế hoạch",
+      tutBtnSkip: "Bỏ qua",
+      tutBtnPrev: "‹ Trước",
+      tutBtnNext: "Tiếp theo ›",
+      tutBtnFinish: "Xong ✓",
+      tutStepIndicator: "Bước {n}/{total}",
+      tutWelcomeTitle: "Chào mừng đến với Phiếu Ghi Sản Lượng 👋",
+      tutWelcomeDesc: "App giúp bạn ghi sản lượng hằng ngày theo dây chuyền, tính lương tự động, quản lý nghỉ phép và xuất báo cáo. Hãy cùng xem qua các tính năng chính.",
+      tutDateTitle: "Chọn ngày",
+      tutDateDesc: "Bấm vào đây để mở lịch chọn ngày. Ngày đã có dữ liệu sẽ có chấm xanh, ngày lễ và ngày nghỉ phép cũng được tô sáng riêng.",
+      tutNavTitle: "Điều hướng nhanh",
+      tutNavDesc: "Dùng 3 nút này để chuyển giữa Hôm trước / Hôm nay / Hôm sau mà không cần mở lịch.",
+      tutDayTypeTitle: "Loại ngày công",
+      tutDayTypeDesc: "Chọn Sản xuất để nhập sản lượng, hoặc chọn Nghỉ có lương / Nghỉ không lương nếu hôm đó bạn nghỉ phép.",
+      tutLinesTitle: "Dây chuyền & loại hàng",
+      tutLinesDesc: "Tick chọn dây, rồi chọn loại hàng, nhập số tấn và số người. Có thể thêm nhiều loại hàng trong cùng 1 dây.",
+      tutNoteTitle: "Ghi chú & giọng nói",
+      tutNoteDesc: "Gõ ghi chú, hoặc bấm 🎤 để đọc ghi chú bằng giọng nói (cần kết nối HTTPS).",
+      tutSaveTitle: "Lưu phiếu cân",
+      tutSaveDesc: "Sau khi nhập xong, bấm nút này để lưu phiếu cân cho ngày đã chọn.",
+      tutStatsTitle: "Thống kê tổng quan",
+      tutStatsDesc: "Xem nhanh tổng sản lượng, tổng lương và lương net — có thể ẩn số tiền bằng nút con mắt.",
+      tutLeaveTitle: "Lịch nghỉ phép",
+      tutLeaveDesc: "Bấm để lên lịch nghỉ phép sắp tới. Dòng \"Nghỉ phép có lương\" hiện sẵn số tiền bạn sẽ nhận nếu nghỉ có lương hôm nay — bằng 70% lương trung bình của 10 ngày công gần nhất.",
+      tutHistoryTitle: "Lịch sử phiếu cân",
+      tutHistoryDesc: "Xem, sửa hoặc xóa từng phiếu đã lưu, lọc theo tháng ngay tại đây.",
+      tutPdfTitle: "Xuất PDF",
+      tutPdfDesc: "Xuất báo cáo tháng đã chọn thành PDF để in hoặc lưu trữ.",
+      tutLangTitle: "Ngôn ngữ",
+      tutLangDesc: "Chuyển đổi giao diện giữa Tiếng Việt và Tiếng Pháp bất kỳ lúc nào.",
+      tutCategoryTitle: "Quản lý loại hàng",
+      tutCategoryDesc: "Bấm ⚙️ để thêm, sửa giá, hoặc xóa loại hàng — và chỉnh hệ số lương net.",
+      tutBackupTitle: "Sao lưu & Khôi phục",
+      tutBackupDesc: "Đừng quên sao lưu dữ liệu ra file định kỳ để không bị mất khi đổi điện thoại.",
+      tutDoneTitle: "Xong rồi! 🎉",
+      tutDoneDesc: "Bạn đã sẵn sàng sử dụng app. Có thể mở lại hướng dẫn này bất cứ lúc nào bằng nút hình dấu hỏi ở góc trên.",
+      titleInstallApp: "Thêm vào Màn hình chính",
+      toastAppInstalled: "Đã thêm app vào Màn hình chính!",
       weekdays: ["CN", "T2", "T3", "T4", "T5", "T6", "T7"],
       weekdaysFull: ["Chủ Nhật", "Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy"],
       months: ["Tháng 1", "Tháng 2", "Tháng 3", "Tháng 4", "Tháng 5", "Tháng 6", "Tháng 7", "Tháng 8", "Tháng 9", "Tháng 10", "Tháng 11", "Tháng 12"],
@@ -856,6 +981,9 @@
       leaveEntryLabelPaid: "Congé payé",
       leaveEntryLabelUnpaid: "Congé sans solde",
       leaveScheduleTitle: "Congés planifiés à venir",
+      leaveCurrentRateLabel: "Congé payé :",
+      btnToggleLeaveForm: "Ajouter un congé",
+      btnCancelLeaveForm: "Annuler",
       leaveRangeLabel: "Choisir les jours de congé",
       leaveRangePlaceholder: "Touchez pour choisir les dates",
       leaveRangeHint: "Touchez la date de début, puis la date de fin",
@@ -925,6 +1053,43 @@
       errNeedQty: "Veuillez saisir le tonnage d'au moins une ligne.",
       calLegend: "Jour avec des données",
       calLeaveLegend: "Congé planifié",
+      tutBtnSkip: "Passer",
+      tutBtnPrev: "‹ Précédent",
+      tutBtnNext: "Suivant ›",
+      tutBtnFinish: "Terminé ✓",
+      tutStepIndicator: "Étape {n}/{total}",
+      tutWelcomeTitle: "Bienvenue sur Fiche de Production 👋",
+      tutWelcomeDesc: "Cette application vous aide à enregistrer la production quotidienne par ligne, calculer le salaire automatiquement, gérer les congés et exporter des rapports. Découvrons les fonctions principales.",
+      tutDateTitle: "Choisir la date",
+      tutDateDesc: "Touchez ici pour ouvrir le calendrier. Les jours avec des données ont un point vert, les jours fériés et congés sont aussi mis en évidence.",
+      tutNavTitle: "Navigation rapide",
+      tutNavDesc: "Utilisez ces 3 boutons pour passer entre Hier / Aujourd'hui / Demain sans ouvrir le calendrier.",
+      tutDayTypeTitle: "Type de journée",
+      tutDayTypeDesc: "Choisissez Production pour saisir la production, ou Congé payé / Congé sans solde si c'est un jour de congé.",
+      tutLinesTitle: "Lignes & types de produits",
+      tutLinesDesc: "Cochez une ligne, choisissez le type de produit, saisissez le tonnage et le nombre de personnes. Vous pouvez ajouter plusieurs types par ligne.",
+      tutNoteTitle: "Remarque & voix",
+      tutNoteDesc: "Tapez une remarque, ou touchez 🎤 pour la dicter (nécessite une connexion HTTPS).",
+      tutSaveTitle: "Enregistrer le bon",
+      tutSaveDesc: "Une fois la saisie terminée, touchez ce bouton pour enregistrer le bon de pesée du jour sélectionné.",
+      tutStatsTitle: "Aperçu des statistiques",
+      tutStatsDesc: "Consultez rapidement la production totale, le salaire total et le salaire net — vous pouvez masquer les montants avec le bouton œil.",
+      tutLeaveTitle: "Congés planifiés",
+      tutLeaveDesc: "Touchez ici pour planifier un congé à venir. La ligne \"Congé payé\" affiche déjà le montant que vous recevriez si vous preniez un congé payé aujourd'hui — 70% du salaire moyen des 10 derniers jours travaillés.",
+      tutHistoryTitle: "Historique des bons",
+      tutHistoryDesc: "Consultez, modifiez ou supprimez chaque bon enregistré, filtrez par mois directement ici.",
+      tutPdfTitle: "Exporter en PDF",
+      tutPdfDesc: "Exportez le rapport du mois sélectionné en PDF pour l'imprimer ou l'archiver.",
+      tutLangTitle: "Langue",
+      tutLangDesc: "Changez l'interface entre le vietnamien et le français à tout moment.",
+      tutCategoryTitle: "Gérer les types de produits",
+      tutCategoryDesc: "Touchez ⚙️ pour ajouter, modifier le prix ou supprimer un type de produit — et ajuster le coefficient de salaire net.",
+      tutBackupTitle: "Sauvegarde et restauration",
+      tutBackupDesc: "N'oubliez pas de sauvegarder régulièrement vos données dans un fichier pour ne rien perdre en changeant de téléphone.",
+      tutDoneTitle: "C'est terminé ! 🎉",
+      tutDoneDesc: "Vous êtes prêt à utiliser l'application. Vous pouvez rouvrir ce guide à tout moment avec le bouton point d'interrogation en haut.",
+      titleInstallApp: "Ajouter à l'écran d'accueil",
+      toastAppInstalled: "Application ajoutée à l'écran d'accueil !",
       weekdays: ["Dim", "Lun", "Mar", "Mer", "Jeu", "Ven", "Sam"],
       weekdaysFull: ["Dimanche", "Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi"],
       months: ["Janvier", "Février", "Mars", "Avril", "Mai", "Juin", "Juillet", "Août", "Septembre", "Octobre", "Novembre", "Décembre"],
@@ -1071,7 +1236,22 @@
     el.style.display = "block"; el.textContent = msg;
   }
 
+  function updateLeaveCurrentRate() {
+    var el = document.getElementById("leaveScheduleCurrentText");
+    var res = computeAvgLast10WorkingDays(todayStr());
+    if (res.count === 0) {
+      el.style.display = "none";
+      el.innerHTML = "";
+      return;
+    }
+    var pay = res.avg * 0.7;
+    el.innerHTML = t("leaveCurrentRateLabel") + " <span class='num'>" + fmt(pay) + " €</span>";
+    el.style.display = "block";
+  }
+
+
   function renderLeaveScheduleList() {
+    updateLeaveCurrentRate();
     var wrap = document.getElementById("leaveScheduleList");
     var today = todayStr();
     var upcoming = plannedLeaves.filter(function (pl) { return pl.endDate >= today; })
@@ -1137,7 +1317,23 @@
     noteEl.value = "";
     renderLeaveScheduleList();
     refreshMainCalendarIfOpen();
+    hideLeaveScheduleForm();
   });
+
+  function showLeaveScheduleForm() {
+    document.getElementById("leaveScheduleFormFields").style.display = "flex";
+    document.getElementById("btnToggleLeaveForm").style.display = "none";
+  }
+  function hideLeaveScheduleForm() {
+    document.getElementById("leaveScheduleFormFields").style.display = "none";
+    document.getElementById("btnToggleLeaveForm").style.display = "inline-block";
+    showLeaveScheduleError(null);
+    leaveRangeStart = null; leaveRangeEnd = null;
+    updateLeaveRangeBtnLabel();
+    document.getElementById("leaveScheduleNote").value = "";
+  }
+  document.getElementById("btnToggleLeaveForm").addEventListener("click", showLeaveScheduleForm);
+  document.getElementById("btnCancelLeaveForm").addEventListener("click", hideLeaveScheduleForm);
 
   // ---- lịch chọn khoảng ngày (từ - đến) cho lịch nghỉ phép ----
   var leaveRangeStart = null;
@@ -2640,6 +2836,7 @@
     renderHistory();
     renderMissingDaysButtons();
     renderFrenchHolidaysButtons();
+    if (typeof updateLeaveCurrentRate === "function") updateLeaveCurrentRate();
   }
 
   // ---- ngày lễ Pháp (jours fériés) trong tháng đang xem ----
@@ -2725,9 +2922,30 @@
     wrap.style.display = "block";
   }
 
-  // ---- PWA install hint (Android/Chrome) ----
-  window.addEventListener("beforeinstallprompt", function () {
+  // ---- PWA install: nút "Thêm vào Màn hình chính" (Android/Chrome) ----
+  var deferredInstallPrompt = null;
+  window.addEventListener("beforeinstallprompt", function (e) {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+    document.getElementById("btnInstallApp").style.display = "flex";
     document.getElementById("installHint").style.display = "block";
+  });
+  document.getElementById("btnInstallApp").addEventListener("click", function () {
+    if (!deferredInstallPrompt) return;
+    document.getElementById("btnInstallApp").style.display = "none";
+    deferredInstallPrompt.prompt();
+    deferredInstallPrompt.userChoice.then(function (choice) {
+      if (choice.outcome !== "accepted") {
+        document.getElementById("btnInstallApp").style.display = "flex";
+      }
+      deferredInstallPrompt = null;
+    });
+  });
+  window.addEventListener("appinstalled", function () {
+    document.getElementById("btnInstallApp").style.display = "none";
+    document.getElementById("installHint").style.display = "none";
+    deferredInstallPrompt = null;
+    showToast(t("toastAppInstalled"));
   });
 
   // ---- áp dụng ngôn ngữ cho toàn bộ giao diện tĩnh + làm mới phần động ----
@@ -2738,6 +2956,7 @@
     document.getElementById("appTitle").textContent = t("appTitle");
     document.getElementById("appSubtitle").textContent = t("appSubtitle");
     document.getElementById("installHint").textContent = t("installHint");
+    document.getElementById("btnInstallApp").title = t("titleInstallApp");
     document.getElementById("ticketLabelText").textContent = t("ticketLabel");
     document.getElementById("labelDate").textContent = t("labelDate");
     document.getElementById("labelQtyAuto").textContent = t("labelQtyAuto");
@@ -2799,6 +3018,8 @@
     document.getElementById("dayTypeLeavePaid").textContent = t("dayTypeLeavePaid");
     document.getElementById("dayTypeLeaveUnpaid").textContent = t("dayTypeLeaveUnpaid");
     document.getElementById("leaveScheduleTitleText").textContent = t("leaveScheduleTitle");
+    document.getElementById("btnToggleLeaveFormText").textContent = t("btnToggleLeaveForm");
+    document.getElementById("btnCancelLeaveFormText").textContent = t("btnCancelLeaveForm");
     document.getElementById("leaveRangeLabel").textContent = t("leaveRangeLabel");
     document.getElementById("leaveRangeHintText").textContent = t("leaveRangeHint");
     document.getElementById("leaveCalLeaveLegendText").textContent = t("calLeaveLegend");
@@ -2819,6 +3040,11 @@
     renderAll();
     updateDateView({ silent: true });
     renderLeaveScheduleList();
+    if (tutorialActive) {
+      document.getElementById("tutorialSkipBtn").textContent = t("tutBtnSkip");
+      document.getElementById("tutorialPrevBtn").textContent = t("tutBtnPrev");
+      tutorialGoToStep(tutorialStepIndex);
+    }
   }
 
   function setLanguage(lang) {
@@ -2975,6 +3201,142 @@
     reader.readAsText(file, "UTF-8");
   });
 
+  // ---- hướng dẫn sử dụng app (tutorial) ----
+  var TUTORIAL_SEEN_KEY = "phieu-can:tutorialSeen";
+  var TUTORIAL_STEPS = [
+    { target: null, titleKey: "tutWelcomeTitle", descKey: "tutWelcomeDesc" },
+    { target: "fDateBtn", titleKey: "tutDateTitle", descKey: "tutDateDesc" },
+    { target: "dateNavRow", titleKey: "tutNavTitle", descKey: "tutNavDesc" },
+    { target: "dayTypeRow", titleKey: "tutDayTypeTitle", descKey: "tutDayTypeDesc" },
+    { target: "linesWrap", titleKey: "tutLinesTitle", descKey: "tutLinesDesc" },
+    { target: "fNote", titleKey: "tutNoteTitle", descKey: "tutNoteDesc" },
+    { target: "btnAdd", titleKey: "tutSaveTitle", descKey: "tutSaveDesc" },
+    { target: "statsGrid", titleKey: "tutStatsTitle", descKey: "tutStatsDesc" },
+    { target: "btnToggleLeaveForm", titleKey: "tutLeaveTitle", descKey: "tutLeaveDesc" },
+    { target: "historyTitleText", titleKey: "tutHistoryTitle", descKey: "tutHistoryDesc" },
+    { target: "btnExportPdf", titleKey: "tutPdfTitle", descKey: "tutPdfDesc" },
+    { target: "langVi", titleKey: "tutLangTitle", descKey: "tutLangDesc" },
+    { target: "btnManageCategories", titleKey: "tutCategoryTitle", descKey: "tutCategoryDesc" },
+    { target: "btnBackup", titleKey: "tutBackupTitle", descKey: "tutBackupDesc" },
+    { target: null, titleKey: "tutDoneTitle", descKey: "tutDoneDesc" }
+  ];
+  var tutorialStepIndex = 0;
+  var tutorialActive = false;
+  var tutorialHighlightedEl = null;
+  var tutorialRestoreEntryForm = false;
+
+  function tutorialClearHighlight() {
+    if (tutorialHighlightedEl) {
+      tutorialHighlightedEl.classList.remove("tutorial-highlight");
+      tutorialHighlightedEl = null;
+    }
+  }
+
+  function positionTutorialCardNear(el) {
+    var card = document.getElementById("tutorialCard");
+    var arrow = document.getElementById("tutorialArrow");
+    card.classList.remove("pos-top", "pos-bottom");
+    arrow.className = "tutorial-arrow";
+    var margin = 18;
+    var cardHeight = card.offsetHeight || 190;
+    var rect = el.getBoundingClientRect();
+    var spaceBelow = window.innerHeight - rect.bottom;
+    var spaceAbove = rect.top;
+    var arrowDir = null;
+
+    if (spaceBelow >= cardHeight + margin) {
+      card.style.bottom = "auto";
+      card.style.top = (rect.bottom + margin) + "px";
+      arrowDir = "arrow-up"; // khung ở dưới phần tử -> mũi tên trỏ lên
+    } else if (spaceAbove >= cardHeight + margin) {
+      card.style.top = "auto";
+      card.style.bottom = (window.innerHeight - rect.top + margin) + "px";
+      arrowDir = "arrow-down"; // khung ở trên phần tử -> mũi tên trỏ xuống
+    } else {
+      card.style.top = ""; card.style.bottom = "";
+      card.classList.add(rect.top > window.innerHeight / 2 ? "pos-top" : "pos-bottom");
+    }
+
+    if (arrowDir) {
+      var cardRect = card.getBoundingClientRect();
+      var elCenterX = rect.left + rect.width / 2;
+      var arrowLeft = elCenterX - cardRect.left;
+      arrowLeft = Math.max(20, Math.min(cardRect.width - 20, arrowLeft));
+      arrow.style.left = arrowLeft + "px";
+      arrow.style.marginLeft = "-10px";
+      arrow.className = "tutorial-arrow " + arrowDir;
+    }
+  }
+
+  function tutorialGoToStep(idx) {
+    tutorialClearHighlight();
+    if (idx < 0) idx = 0;
+    if (idx >= TUTORIAL_STEPS.length) { tutorialEnd(); return; }
+    tutorialStepIndex = idx;
+    var step = TUTORIAL_STEPS[idx];
+
+    document.getElementById("tutorialStepIndicator").textContent =
+      t("tutStepIndicator").replace("{n}", idx + 1).replace("{total}", TUTORIAL_STEPS.length);
+    document.getElementById("tutorialTitle").textContent = t(step.titleKey);
+    document.getElementById("tutorialDesc").textContent = t(step.descKey);
+    document.getElementById("tutorialPrevBtn").style.visibility = idx === 0 ? "hidden" : "visible";
+    document.getElementById("tutorialNextBtn").textContent = idx === TUTORIAL_STEPS.length - 1 ? t("tutBtnFinish") : t("tutBtnNext");
+
+    var card = document.getElementById("tutorialCard");
+    card.classList.remove("pos-top", "pos-bottom");
+    card.style.top = ""; card.style.bottom = "";
+    document.getElementById("tutorialArrow").className = "tutorial-arrow";
+
+    if (step.target) {
+      var el = document.getElementById(step.target);
+      if (el && el.offsetParent !== null) {
+        el.classList.add("tutorial-highlight");
+        tutorialHighlightedEl = el;
+        setTimeout(function () {
+          el.scrollIntoView({ behavior: "smooth", block: "center" });
+          setTimeout(function () {
+            positionTutorialCardNear(el);
+          }, 380);
+        }, 50);
+      } else {
+        card.classList.add("pos-bottom");
+      }
+    } else {
+      card.classList.add("pos-bottom");
+    }
+  }
+
+  function tutorialStart() {
+    tutorialActive = true;
+    if (document.getElementById("entryFormPart").style.display === "none") {
+      tutorialRestoreEntryForm = true;
+      document.getElementById("entryFormPart").style.display = "block";
+      hideDayInfoPanel();
+    }
+    document.getElementById("tutorialBackdrop").style.display = "block";
+    document.getElementById("tutorialCard").style.display = "block";
+    document.getElementById("tutorialSkipBtn").textContent = t("tutBtnSkip");
+    document.getElementById("tutorialPrevBtn").textContent = t("tutBtnPrev");
+    tutorialGoToStep(0);
+  }
+
+  function tutorialEnd() {
+    tutorialClearHighlight();
+    tutorialActive = false;
+    document.getElementById("tutorialBackdrop").style.display = "none";
+    document.getElementById("tutorialCard").style.display = "none";
+    if (tutorialRestoreEntryForm) {
+      tutorialRestoreEntryForm = false;
+      updateDateView({ silent: true });
+    }
+    localStorage.setItem(TUTORIAL_SEEN_KEY, "1");
+  }
+
+  document.getElementById("btnHelpTutorial").addEventListener("click", tutorialStart);
+  document.getElementById("tutorialSkipBtn").addEventListener("click", tutorialEnd);
+  document.getElementById("tutorialNextBtn").addEventListener("click", function () { tutorialGoToStep(tutorialStepIndex + 1); });
+  document.getElementById("tutorialPrevBtn").addEventListener("click", function () { tutorialGoToStep(tutorialStepIndex - 1); });
+
   // ---- init ----
   loadEntries();
   seedCategories();
@@ -2986,6 +3348,9 @@
   applyLanguage();
   checkMissingDaysThisMonth();
   renderLeaveScheduleList();
+  if (!localStorage.getItem(TUTORIAL_SEEN_KEY)) {
+    setTimeout(tutorialStart, 600);
+  }
 })();
 </script>
 </body>
