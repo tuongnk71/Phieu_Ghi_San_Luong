@@ -288,6 +288,7 @@
   }
   .tutorial-card.pos-bottom { bottom: 24px; top: auto; }
   .tutorial-card.pos-top { top: 16px; bottom: auto; }
+  .tutorial-card.pos-center { top: 50%; bottom: auto; transform: translate(-50%, -50%); }
   @keyframes tutCardIn { from { opacity: 0; } to { opacity: 1; } }
 
   .tutorial-arrow { position: absolute; width: 0; height: 0; display: none; }
@@ -309,7 +310,7 @@
   }
   .tutorial-step-indicator { font-size: 12px; color: #9C9585; letter-spacing: 0.4px; margin-bottom: 6px; text-transform: uppercase; }
   .tutorial-title { font-size: 17px; font-weight: 700; color: #E0A94F; margin-bottom: 8px; font-family: 'Zilla Slab', serif; }
-  .tutorial-desc { font-size: 14px; color: #EDE6D6; line-height: 1.6; margin-bottom: 16px; }
+  .tutorial-desc { font-size: 14px; color: #EDE6D6; line-height: 1.6; margin-bottom: 16px; white-space: pre-line; }
   .tutorial-actions { display: flex; align-items: center; gap: 8px; }
   .tutorial-actions-spacer { flex: 1; }
   .tutorial-actions .btn-ghost, .tutorial-actions .btn-primary { padding: 8px 14px; font-size: 13px; white-space: nowrap; }
@@ -530,7 +531,7 @@
   <div id="installHint" class="install-hint">💡 Mẹo: Nhấn menu ⋮ trên Chrome → "Thêm vào Màn hình chính" để dùng như một ứng dụng.</div>
 
   <!-- Ticket form -->
-  <section class="card ticket">
+  <section class="card ticket" id="ticketFormSection">
     <div class="ticket-edge"></div>
     <div class="ticket-title-row">
       <span class="ticket-label" id="ticketLabelText">Phiếu cân mới</span>
@@ -899,7 +900,7 @@
       tutBtnFinish: "Xong ✓",
       tutStepIndicator: "Bước {n}/{total}",
       tutWelcomeTitle: "Chào mừng đến với Phiếu Ghi Sản Lượng 👋",
-      tutWelcomeDesc: "App giúp bạn ghi sản lượng hằng ngày theo dây chuyền, tính lương tự động, quản lý nghỉ phép và xuất báo cáo. Hãy cùng xem qua các tính năng chính.",
+      tutWelcomeDesc: "App giúp bạn ghi sản lượng hằng ngày theo dây chuyền, tính lương tự động, quản lý nghỉ phép và xuất báo cáo. Hãy cùng xem qua các tính năng chính.\n\nTác giả phần mềm: Nguyen Khanh Tuong — Caussade, France.",
       tutDateTitle: "Chọn ngày",
       tutDateDesc: "Bấm vào đây để mở lịch chọn ngày. Ngày đã có dữ liệu sẽ có chấm xanh, ngày lễ và ngày nghỉ phép cũng được tô sáng riêng.",
       tutNavTitle: "Điều hướng nhanh",
@@ -927,7 +928,7 @@
       tutBackupTitle: "Sao lưu & Khôi phục",
       tutBackupDesc: "Đừng quên sao lưu dữ liệu ra file định kỳ để không bị mất khi đổi điện thoại.",
       tutDoneTitle: "Xong rồi! 🎉",
-      tutDoneDesc: "Bạn đã sẵn sàng sử dụng app. Có thể mở lại hướng dẫn này bất cứ lúc nào bằng nút hình dấu hỏi ở góc trên.",
+      tutDoneDesc: "Bạn đã sẵn sàng sử dụng app. Có thể mở lại hướng dẫn này bất cứ lúc nào bằng nút hình dấu hỏi ở góc trên.\n\nTác giả phần mềm: Nguyen Khanh Tuong — Caussade, France.",
       titleInstallApp: "Thêm vào Màn hình chính",
       toastAppInstalled: "Đã thêm app vào Màn hình chính!",
       weekdays: ["CN", "T2", "T3", "T4", "T5", "T6", "T7"],
@@ -1059,7 +1060,7 @@
       tutBtnFinish: "Terminé ✓",
       tutStepIndicator: "Étape {n}/{total}",
       tutWelcomeTitle: "Bienvenue sur Fiche de Production 👋",
-      tutWelcomeDesc: "Cette application vous aide à enregistrer la production quotidienne par ligne, calculer le salaire automatiquement, gérer les congés et exporter des rapports. Découvrons les fonctions principales.",
+      tutWelcomeDesc: "Cette application vous aide à enregistrer la production quotidienne par ligne, calculer le salaire automatiquement, gérer les congés et exporter des rapports. Découvrons les fonctions principales.\n\nAuteur du logiciel : Nguyen Khanh Tuong — Caussade, France.",
       tutDateTitle: "Choisir la date",
       tutDateDesc: "Touchez ici pour ouvrir le calendrier. Les jours avec des données ont un point vert, les jours fériés et congés sont aussi mis en évidence.",
       tutNavTitle: "Navigation rapide",
@@ -1087,7 +1088,7 @@
       tutBackupTitle: "Sauvegarde et restauration",
       tutBackupDesc: "N'oubliez pas de sauvegarder régulièrement vos données dans un fichier pour ne rien perdre en changeant de téléphone.",
       tutDoneTitle: "C'est terminé ! 🎉",
-      tutDoneDesc: "Vous êtes prêt à utiliser l'application. Vous pouvez rouvrir ce guide à tout moment avec le bouton point d'interrogation en haut.",
+      tutDoneDesc: "Vous êtes prêt à utiliser l'application. Vous pouvez rouvrir ce guide à tout moment avec le bouton point d'interrogation en haut.\n\nAuteur du logiciel : Nguyen Khanh Tuong — Caussade, France.",
       titleInstallApp: "Ajouter à l'écran d'accueil",
       toastAppInstalled: "Application ajoutée à l'écran d'accueil !",
       weekdays: ["Dim", "Lun", "Mar", "Mer", "Jeu", "Ven", "Sam"],
@@ -3232,29 +3233,72 @@
     }
   }
 
+  function waitForScrollSettle(callback) {
+    var lastY = window.scrollY;
+    var stableFrames = 0;
+    var startTime = Date.now();
+    function check() {
+      var curY = window.scrollY;
+      if (Math.abs(curY - lastY) < 1) {
+        stableFrames++;
+      } else {
+        stableFrames = 0;
+        lastY = curY;
+      }
+      if (stableFrames >= 4 || Date.now() - startTime > 1500) {
+        callback();
+      } else {
+        requestAnimationFrame(check);
+      }
+    }
+    requestAnimationFrame(check);
+  }
+
   function positionTutorialCardNear(el) {
     var card = document.getElementById("tutorialCard");
     var arrow = document.getElementById("tutorialArrow");
-    card.classList.remove("pos-top", "pos-bottom");
+    card.classList.remove("pos-top", "pos-bottom", "pos-center");
     arrow.className = "tutorial-arrow";
-    var margin = 18;
+    card.style.top = ""; card.style.bottom = "";
+    var margin = 20;
+    var edgeSafe = 10;
     var cardHeight = card.offsetHeight || 190;
     var rect = el.getBoundingClientRect();
     var spaceBelow = window.innerHeight - rect.bottom;
     var spaceAbove = rect.top;
     var arrowDir = null;
 
-    if (spaceBelow >= cardHeight + margin) {
+    function place(topPx) {
+      topPx = Math.max(edgeSafe, Math.min(window.innerHeight - cardHeight - edgeSafe, topPx));
+      card.style.top = topPx + "px";
       card.style.bottom = "auto";
-      card.style.top = (rect.bottom + margin) + "px";
+    }
+
+    if (spaceBelow >= cardHeight + margin) {
+      place(rect.bottom + margin);
       arrowDir = "arrow-up"; // khung ở dưới phần tử -> mũi tên trỏ lên
     } else if (spaceAbove >= cardHeight + margin) {
-      card.style.top = "auto";
-      card.style.bottom = (window.innerHeight - rect.top + margin) + "px";
+      place(rect.top - margin - cardHeight);
       arrowDir = "arrow-down"; // khung ở trên phần tử -> mũi tên trỏ xuống
     } else {
-      card.style.top = ""; card.style.bottom = "";
-      card.classList.add(rect.top > window.innerHeight / 2 ? "pos-top" : "pos-bottom");
+      // không đủ chỗ cả trên lẫn dưới sát phần tử -> đặt xa hẳn ở mép màn hình đối diện, không vẽ mũi tên
+      place(rect.top > window.innerHeight / 2 ? edgeSafe : window.innerHeight - cardHeight - edgeSafe);
+    }
+
+    // kiểm tra chồng lấn thực tế với chính phần tử đang trỏ tới (phòng mọi sai số đo đạc)
+    var cr = card.getBoundingClientRect();
+    var overlapsTarget = cr.top < rect.bottom && cr.bottom > rect.top;
+    if (overlapsTarget) {
+      if (rect.bottom + margin + cardHeight + edgeSafe <= window.innerHeight) {
+        place(rect.bottom + margin);
+        arrowDir = "arrow-up";
+      } else if (rect.top - margin - cardHeight - edgeSafe >= 0) {
+        place(rect.top - margin - cardHeight);
+        arrowDir = "arrow-down";
+      } else {
+        place(rect.top > window.innerHeight / 2 ? edgeSafe : window.innerHeight - cardHeight - edgeSafe);
+        arrowDir = null;
+      }
     }
 
     if (arrowDir) {
@@ -3265,6 +3309,8 @@
       arrow.style.left = arrowLeft + "px";
       arrow.style.marginLeft = "-10px";
       arrow.className = "tutorial-arrow " + arrowDir;
+    } else {
+      arrow.className = "tutorial-arrow";
     }
   }
 
@@ -3283,7 +3329,7 @@
     document.getElementById("tutorialNextBtn").textContent = idx === TUTORIAL_STEPS.length - 1 ? t("tutBtnFinish") : t("tutBtnNext");
 
     var card = document.getElementById("tutorialCard");
-    card.classList.remove("pos-top", "pos-bottom");
+    card.classList.remove("pos-top", "pos-bottom", "pos-center");
     card.style.top = ""; card.style.bottom = "";
     document.getElementById("tutorialArrow").className = "tutorial-arrow";
 
@@ -3294,15 +3340,15 @@
         tutorialHighlightedEl = el;
         setTimeout(function () {
           el.scrollIntoView({ behavior: "smooth", block: "center" });
-          setTimeout(function () {
+          waitForScrollSettle(function () {
             positionTutorialCardNear(el);
-          }, 380);
+          });
         }, 50);
       } else {
         card.classList.add("pos-bottom");
       }
     } else {
-      card.classList.add("pos-bottom");
+      card.classList.add("pos-center");
     }
   }
 
@@ -3330,6 +3376,8 @@
       updateDateView({ silent: true });
     }
     localStorage.setItem(TUTORIAL_SEEN_KEY, "1");
+    var ticketSection = document.getElementById("ticketFormSection");
+    if (ticketSection) ticketSection.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
   document.getElementById("btnHelpTutorial").addEventListener("click", tutorialStart);
